@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نادي الطيران - المباريات</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <style>
+      .tabs {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 30px;
+        gap: 10px;
+      }
+
+      .tab-btn {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-color);
+        padding: 10px 30px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        border-radius: 30px;
+        color: var(--text-primary);
+        transition: all 0.3s;
+        font-family: "Cairo", sans-serif;
+      }
+
+      .tab-btn.active {
+        background-color: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+      }
+
+      .matches-container {
+        display: none;
+        animation: fadeIn 0.5s;
+      }
+
+      .matches-container.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+
+        to {
+          opacity: 1;
+        }
+      }
+
+      .match-card {
+        background-color: var(--bg-card);
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        padding: 20px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+      }
+
+      .team {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+      }
+
+      .team-logo {
+        width: 60px;
+        height: 60px;
+        background-color: #eee;
+        border-radius: 50%;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .team-name {
+        font-weight: bold;
+        font-size: 1.1rem;
+      }
+
+      .match-info {
+        text-align: center;
+        flex: 1;
+      }
+
+      .match-time {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--primary-color);
+        margin-bottom: 5px;
+      }
+
+      .match-stadium,
+      .match-date {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        display: block;
+      }
+
+      .match-score {
+        font-size: 2rem;
+        font-weight: bold;
+        color: var(--text-primary);
+        letter-spacing: 5px;
+      }
+
+      .ad-banner {
+        background-color: var(--bg-card);
+        padding: 40px;
+        text-align: center;
+        margin-top: 40px;
+        border-radius: 10px;
+        border: 2px dashed var(--secondary-color);
+      }
+
+      /* Mobile Adjustments */
+      @media (max-width: 600px) {
+        .match-card {
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        .match-info {
+          order: 2;
+          margin: 10px 0;
+        }
+
+        .team {
+          order: 1;
+        }
+
+        .team:last-child {
+          order: 3;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <!-- <i class="fas fa-plane-departure"></i> -->
+        <i>
+          <img src="images/home/logo.png" width="100px" alt="" />
+        </i>
+        <span>نادي الطيران</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="about.html">عن النادي</a></li>
+        <li><a href="news.html">الأخبار</a></li>
+        <li><a href="matches.html" class="active">المباريات</a></li>
+        <li><a href="team-sports.html">الألعاب الجماعية</a></li>
+        <li><a href="individual-sports.html">الألعاب الفردية</a></li>
+        <li><a href="cafeterias.html">الكافتريات</a></li>
+        <li><a href="surveys.html">الاستبيانات</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="menu-toggle" id="menu-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div class="container" style="padding-top: 40px">
+      <h1 style="text-align: center; margin-bottom: 40px">جدول المباريات</h1>
+
+      <div class="tabs">
+        <button class="tab-btn" onclick="showTab('yesterday')">
+          مباريات الأمس
+        </button>
+        <button class="tab-btn active" onclick="showTab('today')">
+          مباريات اليوم
+        </button>
+        <button class="tab-btn" onclick="showTab('tomorrow')">
+          مباريات الغد
+        </button>
+      </div>
+
+      <!-- Today -->
+      <div id="today" class="matches-container active">
+        <div class="match-card">
+          <div class="team">
+            <!-- <div class="team-logo"><i class="fas fa-shield-alt fa-2x"></i></div> -->
+            <img
+              src="images/matches/شعار الطيران.jpeg"
+              alt="tayaran aviation club"
+              style="width: 25%; border-radius: 4px"
+            />
+            <span class="team-name">نادي الطيران</span>
+          </div>
+          <div class="match-info">
+            <span class="match-time" style="font-size: 30px">6 م </span>
+            <span class="match-date" style="font-size: 25px"
+              >الجمعة، 25 أكتوبر</span
+            >
+            <span class="match-stadium" style="font-size: 25px"
+              >الصالة المغطاة</span
+            >
+            <span class="match-stadium" style="font-size: 25px">
+              2010 بنين يد</span
+            >
+          </div>
+          <div class="team">
+            <div class="team">
+              <!-- <div class="team-logo"><i class="fas fa-shield-alt fa-2x"></i></div> -->
+              <img
+                src="images/matches/شعار الزمالك.png"
+                alt="zamalek"
+                style="width: 35%; border-radius: 4px"
+              />
+            </div>
+            <span class="team-name">نادي الزمالك</span>
+          </div>
+        </div>
+        <div class="match-card">
+          <div class="team">
+            <!-- <div class="team-logo"><i class="fas fa-shield-alt fa-2x"></i></div> -->
+            <img
+              src="images/matches/شعار الطيران.jpeg"
+              alt="tayaran aviation club"
+              style="width: 25%; border-radius: 4px"
+            />
+            <span class="team-name">نادي الطيران</span>
+          </div>
+          <div class="match-info">
+            <span class="match-time" style="font-size: 30px">6 م </span>
+            <span class="match-date" style="font-size: 25px"
+              >السبت , 26 أكتوبر</span
+            >
+            <span class="match-stadium" style="font-size: 25px"
+              >ملعب الطيران 1
+            </span>
+            <span class="match-stadium" style="font-size: 25px">
+              سلة 2012 بنات
+            </span>
+          </div>
+          <div class="team">
+            <div class="team">
+              <!-- <div class="team-logo"><i class="fas fa-shield-alt fa-2x"></i></div> -->
+              <img
+                src="images/matches/شعار هليوبوليس.jpeg"
+                alt="هليوبوليس"
+                style="width: 35%; border-radius: 4px"
+              />
+            </div>
+            <span class="team-name">نادي هليوبوليس</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yesterday -->
+      <div id="yesterday" class="matches-container">
+        <div class="match-card">
+          <div class="team">
+            <div class="team-logo"><i class="fas fa-shield-alt fa-2x"></i></div>
+            <span class="team-name">نادي الطيران</span>
+          </div>
+          <div class="match-info">
+            <span class="match-score">2 - 1</span>
+            <span class="match-stadium">ملعب النادي</span>
+          </div>
+          <div class="team">
+            <div class="team-logo"><i class="fas fa-futbol fa-2x"></i></div>
+            <span class="team-name">نادي الشمس</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tomorrow -->
+      <div id="tomorrow" class="matches-container">
+        <div class="match-card">
+          <div class="team">
+            <div class="team-logo"><i class="fas fa-shield-alt fa-2x"></i></div>
+            <span class="team-name">نادي الطيران (كرة طائرة)</span>
+          </div>
+          <div class="match-info">
+            <span class="match-time">16:00</span>
+            <span class="match-date">السبت، 26 أكتوبر</span>
+            <span class="match-stadium">صالة 2</span>
+          </div>
+          <div class="team">
+            <div class="team-logo">
+              <i class="fas fa-volleyball-ball fa-2x"></i>
+            </div>
+            <span class="team-name">النادي الأهلي</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ad-banner">
+        <h3 style="font-size: 22px">مساحة إعلانية مميزة</h3>
+        <p style="font-size: 20px; padding-bottom: 25px">
+          لدعم فريقنا ورعاية المباريات، تواصل مع إدارة التسويق
+        </p>
+        <div
+          class="images-matches-ads"
+          style="
+            width: 50%;
+            display: flex;
+
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: auto;
+          "
+        >
+          <img src="images/ads/اعلان شركه 3 .jpg" alt="" / > <img
+          src="images/ads/اعلان-شركة-تنظيف-منازل.jpg" alt="" / >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function showTab(tabId) {
+        // Hide all containers
+        document
+          .querySelectorAll(".matches-container")
+          .forEach((el) => el.classList.remove("active"));
+        // Remove active class from buttons
+        document
+          .querySelectorAll(".tab-btn")
+          .forEach((btn) => btn.classList.remove("active"));
+
+        // Show selected
+        document.getElementById(tabId).classList.add("active");
+        // Highlight button (simple logic: find button with onclick matching tabId)
+        // Ideally we'd pass 'this' but for inline simplicity:
+        const btns = document.querySelectorAll(".tab-btn");
+        if (tabId === "yesterday") btns[0].classList.add("active");
+        if (tabId === "today") btns[1].classList.add("active");
+        if (tabId === "tomorrow") btns[2].classList.add("active");
+      }
+    </script>
+
+    <footer>
+      <div class="container footer-content">
+        <div class="footer-section">
+          <div class="logo" style="margin-bottom: 15px">
+            <i style="font-size: 2rem; color: var(--secondary-color)"></i>
+            <i>
+              <img
+                src="images/home/logo.png"
+                width="120px"
+                alt=""
+                style="
+                  margin: auto;
+                  background-color: blanchedalmond;
+                  border-radius: 4px;
+                "
+              />
+            </i>
+          </div>
+          <p style="color: var(--text-secondary)">
+            النادي الرياضي والاجتماعي الأول، نسعى دائماً لتقديم الأفضل لأعضائنا
+            الكرام من خلال تطوير مستمر لمنشآتنا وخدماتنا.
+          </p>
+        </div>
+        <div class="footer-section" style="text-align: center">
+          <h3>روابط سريعة</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">عن النادي</a></li>
+            <li><a href="news.html">أخبار النادي</a></li>
+            <li><a href="matches.html">جدول المباريات</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3 style="text-align: center">تواصل معنا</h3>
+          <div class="social-icons" style="font-size: 22px">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-telegram"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>جميع الحقوق محفوظة &copy; 2024 نادي الطيران</p>
+      </div>
+    </footer>
+    <div id="back-to-top" class="back-to-top">
+      <i class="fas fa-arrow-up"></i>
+    </div>
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>

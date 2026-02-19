@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نادي الطيران - الألعاب الجماعية</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>
+      function showSport(sportId) {
+        document
+          .querySelectorAll(".sport-section")
+          .forEach((el) => (el.style.display = "none"));
+        const selected = document.getElementById(sportId);
+        if (selected) {
+          selected.style.display = "block";
+          selected.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    </script>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <!-- <i class="fas fa-plane-departure"></i> -->
+        <i>
+          <img src="images/home/logo.png" width="100px" alt="" />
+        </i>
+        <span>نادي الطيران</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="about.html">عن النادي</a></li>
+        <li><a href="news.html">الأخبار</a></li>
+        <li><a href="matches.html">المباريات</a></li>
+        <li><a href="team-sports.html" class="active">الألعاب الجماعية</a></li>
+        <li><a href="individual-sports.html">الألعاب الفردية</a></li>
+        <li><a href="cafeterias.html">الكافتريات</a></li>
+        <li><a href="surveys.html">الاستبيانات</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="menu-toggle" id="menu-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div class="container" style="padding-top: 40px; min-height: 60vh">
+      <h1 style="text-align: center; margin-bottom: 30px">الألعاب الجماعية</h1>
+
+      <!-- Navigation for Sports -->
+      <div class="sport-buttons">
+        <button class="btn btn-primary" onclick="showSport('football')">
+          <i class="fas fa-futbol"></i> كرة القدم
+        </button>
+        <button class="btn btn-primary" onclick="showSport('handball')">
+          <i class="fas fa-hand-rock"></i> كرة اليد
+        </button>
+        <button class="btn btn-primary" onclick="showSport('volleyball')">
+          <i class="fas fa-volleyball-ball"></i> الكرة الطائرة
+        </button>
+        <button class="btn btn-primary" onclick="showSport('scouts')">
+          <i class="fas fa-campground"></i> الكشافة
+        </button>
+        <button class="btn btn-primary" onclick="showSport('gym')">
+          <i class="fas fa-dumbbell"></i> التنس الارضى
+        </button>
+        <button class="btn btn-primary" onclick="showSport('table-tennis')">
+          <i class="fas fa-table-tennis"></i> تنس طاولة
+        </button>
+        <button class="btn btn-primary" onclick="showSport('padel')">
+          <i class="fas fa-table-tennis"></i> بادل
+        </button>
+      </div>
+
+      <!-- Football Section -->
+      <div id="football" class="sport-section">
+        <div
+          class="hero"
+          style="
+            height: 250px;
+            background-image: url('assets/images/football-bg.jpg');
+            margin-bottom: 20px;
+            border-radius: 10px;
+            background-color: #eee;
+          "
+        >
+          <div>
+            <h2
+              style="
+                color: white;
+                background-color: rgba(0, 128, 0, 0.637);
+                font-size: 2.5rem;
+                text-align: center;
+              "
+            >
+              كرة القدم
+            </h2>
+          </div>
+          <div
+            style="
+              background: rgba(0, 0, 0, 0.5);
+              width: 100%;
+              height: 100%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <img
+              src="images/sports/football/main logo/football.jpeg"
+              alt="football"
+              style="width: 100%; height: 100%"
+            />
+          </div>
+        </div>
+        <div
+          class="news-ticker"
+          style="
+            background-color: #2e7d32;
+            margin-bottom: 30px;
+            border-radius: 5px;
+          "
+        >
+          <div class="ticker-title" style="background-color: #1b5e20">
+            أخبار الكرة
+          </div>
+          <div class="ticker-content">
+            <span class="ticker-item">فوز الفريق الأول 3-0</span>
+            <span class="ticker-item">فتح باب الاختبارات للناشئين</span>
+          </div>
+        </div>
+
+        <h3
+          style="
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+            padding-bottom: 25px;
+          "
+        >
+          جدول مواعيد الأكاديمية
+        </h3>
+        <div class="table-responsive">
+          <table style="margin-bottom: 0; font-size: 22px">
+            <thead>
+              <tr style="background-color: var(--primary-color); color: white">
+                <th style="padding: 15px">الأيام</th>
+                <th style="padding: 15px">المواعيد</th>
+                <th style="padding: 15px">الإداري المسؤول</th>
+                <th style="padding: 15px">رقم الهاتف</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border-color)">
+                <td style="padding: 15px">الأحد - الثلاثاء - الخميس</td>
+                <td style="padding: 15px">5:00 م - 8:00 م</td>
+                <td style="padding: 15px">ك. محمد أحمد</td>
+                <td style="padding: 15px">0123456789</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3
+          style="
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+            padding-bottom: 25px;
+          "
+        >
+          جدول الفرق الرياضية
+        </h3>
+        <div class="table-responsive">
+          <table style="margin-bottom: 0; font-size: 22px">
+            <thead>
+              <tr
+                style="background-color: var(--secondary-color); color: white"
+              >
+                <th style="padding: 15px">اسم الفريق</th>
+                <th style="padding: 15px">المدير الفني</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border-color)">
+                <td class="pop-bg-blue">الفريق الأول</td>
+                <td class="pop-bg-blue">ك. حسام حسن</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-color)">
+                <td class="pop-bg-white">فريق 2006</td>
+                <td class="pop-bg-white">ك. ابراهيم حسن</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-color)">
+                <td class="pop-bg-blue">فريق 2008</td>
+                <td class="pop-bg-blue">ك. شهاب احمد</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-color)">
+                <td class="pop-bg-white">فريق 2010</td>
+                <td class="pop-bg-white">ك. نور احمد</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Handball Section -->
+      <div id="handball" class="sport-section" style="display: none">
+        <div
+          class="hero"
+          style="
+            height: 250px;
+            background-image: url('assets/images/handball-bg.jpg');
+            margin-bottom: 20px;
+            border-radius: 10px;
+            background-color: #eee;
+          "
+        >
+          <div
+            style="
+              background: rgba(0, 0, 0, 0.5);
+              width: 100%;
+              height: 100%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <h2 style="color: white; font-size: 2.5rem">كرة اليد</h2>
+          </div>
+        </div>
+        <div
+          class="news-ticker"
+          style="
+            background-color: #f57f17;
+            margin-bottom: 30px;
+            border-radius: 5px;
+          "
+        >
+          <div class="ticker-title" style="background-color: #bf360c">
+            أخبار اليد
+          </div>
+          <div class="ticker-content">
+            <span class="ticker-item">تدريبات مكثفة استعداداً للكأس</span>
+          </div>
+        </div>
+        <h3>جدول مواعيد الأكاديمية</h3>
+        <div class="table-responsive">
+          <table style="margin-bottom: 0">
+            <thead>
+              <tr style="background-color: var(--primary-color); color: white">
+                <th style="padding: 15px">الأيام</th>
+                <th style="padding: 15px">المواعيد</th>
+                <th style="padding: 15px">الإداري المسؤول</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding: 15px">السبت - الأربعاء</td>
+                <td style="padding: 15px">4:00 م - 6:00 م</td>
+                <td style="padding: 15px">ك. علي</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Volleyball Section -->
+      <div id="volleyball" class="sport-section" style="display: none">
+        <div
+          class="hero"
+          style="
+            height: 250px;
+            background-image: url('assets/images/volley-bg.jpg');
+            margin-bottom: 20px;
+            border-radius: 10px;
+            background-color: #eee;
+          "
+        >
+          <div
+            style="
+              background: rgba(0, 0, 0, 0.5);
+              width: 100%;
+              height: 100%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <h2 style="color: white; font-size: 2.5rem">الكرة الطائرة</h2>
+          </div>
+        </div>
+        <p style="text-align: center; font-size: 1.2rem">
+          تفاصيل الكرة الطائرة ستتوفر قريباً.
+        </p>
+      </div>
+
+      <!-- Scouts Section -->
+      <div id="scouts" class="sport-section" style="display: none">
+        <div
+          class="hero"
+          style="
+            height: 250px;
+            background-image: url('assets/images/scouts-bg.jpg');
+            margin-bottom: 20px;
+            border-radius: 10px;
+            background-color: #eee;
+          "
+        >
+          <div
+            style="
+              background: rgba(0, 0, 0, 0.5);
+              width: 100%;
+              height: 100%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <h2 style="color: white; font-size: 2.5rem">الكشافة</h2>
+          </div>
+        </div>
+        <p style="text-align: center; font-size: 1.2rem">
+          نشاط الكشافة يوم الجمعة من كل أسبوع.
+        </p>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container footer-content">
+        <div class="footer-section">
+          <div class="logo" style="margin-bottom: 15px">
+            <i
+              class="fas fa-plane-departure"
+              style="font-size: 2rem; color: var(--secondary-color)"
+            ></i>
+            <span style="font-size: 1.5rem; font-weight: bold"
+              >نادي الطيران</span
+            >
+          </div>
+        </div>
+        <div class="footer-section">
+          <h3>روابط سريعة</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">عن النادي</a></li>
+            <li><a href="news.html">الأخبار</a></li>
+            <li><a href="matches.html">المباريات</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>تواصل معنا</h3>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>جميع الحقوق محفوظة &copy; 2024 نادي الطيران</p>
+      </div>
+    </footer>
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>

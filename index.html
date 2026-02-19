@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نادي الطيران - الصفحة الرئيسية</title>
+    <!-- Use FontAwesome CDN for convenience in this context -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <style>
+      /* Homepage specific styles */
+      .hero {
+        height: calc(100vh - var(--header-height));
+        background-image:
+          linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)),
+          url("images/home/نادي-الطيران-2020.jpg");
+        /* hero You'll need to generate/provide this image  here home main picture*/
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        position: relative;
+      }
+
+      .hero-content h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        color: white;
+        animation: fadeInDown 1s ease;
+      }
+
+      .hero-content p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        animation: fadeInUp 1s ease 0.3s;
+        animation-fill-mode: both;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        animation: fadeInUp 1s ease 0.6s;
+        animation-fill-mode: both;
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Temporary fallback if image doesn't exist */
+      .hero {
+        background-color: var(--primary-color);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- News Ticker -->
+    <div class="news-ticker">
+      <div class="ticker-title">آخـر الأخبـار</div>
+      <div class="ticker-content">
+        <span class="ticker-item"
+          >🏆 فوز فريق كرة القدم مواليد 2010 على النادي الأهلي 2-1</span
+        >
+        <span class="ticker-item"
+          >📢 فتح باب الاشتراك في الأكاديميات الصيفية للسباحة والكاراتيه</span
+        >
+        <span class="ticker-item"
+          >📅 موعد الجمعية العمومية العادية يوم الجمعة الموافق 15 نوفمبر</span
+        >
+        <span class="ticker-item"
+          >🎉 افتتاح الكافيتريا الجديدة "سكاي لاونج" بفرع المطار</span
+        >
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="logo">
+        <!-- <i class="fas fa-plane-departure"></i> -->
+        <i>
+          <img src="images/home/logo.png" width="100px" alt="نادي الطيران" />
+        </i>
+        <span style="margin-left: 15px">نادي الطيران</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">الرئيسية</a></li>
+        <li><a href="about.html">عن النادي</a></li>
+        <li><a href="news.html">الأخبار</a></li>
+        <li><a href="matches.html">المباريات</a></li>
+        <li><a href="team-sports.html">الألعاب الجماعية</a></li>
+        <li><a href="individual-sports.html">الألعاب الفردية</a></li>
+        <li><a href="cafeterias.html">الكافتريات</a></li>
+        <li><a href="electronic-magazine.html">المجلة الإلكترونية</a></li>
+        <li><a href="surveys.html">الاستبيانات</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="تبديل الوضع الليلي"
+        >
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="القائمة">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="container hero-content">
+        <h1>
+          أهلاً بكم في نادي
+          <h1 class="edara"></h1>
+        </h1>
+
+        <p>
+          مجتمع رياضي واجتماعي متميز يجمع بين العراقة والحداثة. انضم إلينا اليوم
+          وكن جزءاً من عائلتنا الكبيرة.
+        </p>
+        <div class="hero-buttons">
+          <a href="news.html" class="btn btn-primary">آخر الأخبار</a>
+          <a
+            href="matches.html"
+            class="btn btn-outline"
+            style="color: white; border-color: white"
+            >مباريات اليوم</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- Brief Services/Intro Section (Optional but good for homepage) -->
+    <section class="container" style="padding: 60px 20px; text-align: center">
+      <h2 style="margin-bottom: 40px; color: var(--primary-color)">
+        خدماتنا المتميزة
+      </h2>
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 30px;
+        "
+      >
+        <div class="card" style="padding: 30px">
+          <i
+            class="fas fa-medal"
+            style="
+              font-size: 3rem;
+              color: var(--secondary-color);
+              margin-bottom: 15px;
+            "
+          ></i>
+          <h3>رياضات متنوعة</h3>
+          <p style="color: var(--text-secondary)">
+            نقدم مجموعة واسعة من الألعاب الجماعية والفردية لجميع الأعمار.
+          </p>
+        </div>
+        <div class="card" style="padding: 30px">
+          <i
+            class="fas fa-users"
+            style="
+              font-size: 3rem;
+              color: var(--secondary-color);
+              margin-bottom: 15px;
+            "
+          ></i>
+          <h3>مجتمع راقٍ</h3>
+          <p style="color: var(--text-secondary)">
+            بيئة اجتماعية متميزة للعائلات والأفراد لقضاء أمتع الأوقات.
+          </p>
+        </div>
+        <div class="card" style="padding: 30px">
+          <i
+            class="fas fa-utensils"
+            style="
+              font-size: 3rem;
+              color: var(--secondary-color);
+              margin-bottom: 15px;
+            "
+          ></i>
+          <h3>خدمات ترفيهية</h3>
+          <p style="color: var(--text-secondary)">
+            مطاعم وكافيتريات ومناطق ألعاب للأطفال على أعلى مستوى.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sponsors Slider -->
+    <section class="sponsors">
+      <div class="container" style="text-align: center; margin-bottom: 30px">
+        <p
+          style="
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #555;
+            font-weight: bold;
+            background-color: azure;
+            font-size: 20px;
+            padding: 10px;
+            font-weight: 700;
+          "
+        >
+          قائمه الرعاة
+        </p>
+      </div>
+      <div class="sponsors-track">
+        <img src="images/sponsers/images1.png" class="sponsor" alt="Sponsor" />
+        <img src="images/sponsers/images2.png" class="sponsor" alt="Sponsor" />
+        <img src="images/sponsers/images3.png" class="sponsor" alt="Sponsor" />
+        <img
+          src="images/sponsers/images4.png"
+          class="sponsor"
+          alt="Sponsor"
+          class="sponsor"
+          alt="Sponsor"
+        />
+        <img src="images/sponsers/images5.png" class="sponsor" alt="Sponsor" />
+        <img src="images/sponsers/images1.png" class="sponsor" alt="Sponsor" />
+        <img src="images/sponsers/images2.png" class="sponsor" alt="Sponsor" />
+        <img src="images/sponsers/images2.png" class="sponsor" alt="Sponsor" />
+        <img src="images/sponsers/images4.png" class="sponsor" alt="Sponsor" />
+        <img src="images/sponsers/images5.png" class="sponsor" alt="Sponsor" />
+      </div>
+    </section>
+
+    <style>
+      .sponsors {
+        overflow: hidden;
+        padding: 20px 0;
+        background-color: #f8f8f888;
+      }
+
+      .sponsors-track {
+        display: flex;
+        width: calc(150px * 14); /* عدد الصور مضروبة في عرض الصورة */
+        animation: scroll 20s linear infinite;
+      }
+
+      .sponsor {
+        width: 150px;
+        height: 60px;
+        margin: 0 15px;
+        object-fit: contain;
+      }
+
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        } /* تحريك نصف طول الصور للتكرار */
+      }
+    </style>
+    <!-- Footer -->
+    <footer>
+      <div class="container footer-content">
+        <div class="footer-section">
+          <div class="logo" style="margin-bottom: 15px">
+            <i style="font-size: 2rem; color: var(--secondary-color)"></i>
+            <i>
+              <img
+                src="images/home/logo.png"
+                width="120px"
+                alt=""
+                style="
+                  margin: auto;
+                  background-color: blanchedalmond;
+                  border-radius: 4px;
+                "
+              />
+            </i>
+          </div>
+          <p style="color: var(--text-secondary)">
+            النادي الرياضي والاجتماعي الأول، نسعى دائماً لتقديم الأفضل لأعضائنا
+            الكرام من خلال تطوير مستمر لمنشآتنا وخدماتنا.
+          </p>
+        </div>
+        <div class="footer-section" style="text-align: center">
+          <h3>روابط سريعة</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">عن النادي</a></li>
+            <li><a href="news.html">أخبار النادي</a></li>
+            <li><a href="matches.html">جدول المباريات</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3 style="text-align: center">تواصل معنا</h3>
+          <div class="social-icons" style="font-size: 22px">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-telegram"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>جميع الحقوق محفوظة &copy; 2024 نادي الطيران</p>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div id="back-to-top" class="back-to-top">
+      <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>

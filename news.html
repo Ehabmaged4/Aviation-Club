@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نادي الطيران - الأخبار</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <style>
+      .news-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+      }
+
+      .news-card {
+        background-color: var(--bg-card);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        cursor: pointer;
+        transition: transform 0.3s;
+        position: relative;
+      }
+
+      .news-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .news-image {
+        width: 100%;
+        height: 200px;
+        background-color: #eee;
+        position: relative;
+      }
+
+      .news-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .news-content {
+        padding: 20px;
+      }
+
+      .news-date {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        margin-bottom: 5px;
+        display: block;
+      }
+
+      .news-title {
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+        line-height: 1.4;
+      }
+
+      .news-overlay-text {
+        /* If we wanted overlay text style as per request, but standard cards are usually cleaner. 
+               The request said "Short headline text overlay". Let's try to mix both or standard card.
+               Standard card is better for readability, overlay style below:
+            */
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 100%;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        padding: 20px;
+        color: white;
+      }
+
+      .news-overlay-title {
+        color: white;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Modal Styles for News Details */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(5px);
+      }
+
+      .modal-content {
+        background-color: var(--bg-card);
+        margin: 5% auto;
+        padding: 0;
+        border-radius: 10px;
+        width: 80%;
+        max-width: 900px;
+        position: relative;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        animation: slideIn 0.3s ease;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateY(-50px);
+          opacity: 0;
+        }
+
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .close-modal {
+        color: white;
+        position: absolute;
+        top: 10px;
+        left: 20px;
+        /* RTL */
+        font-size: 35px;
+        font-weight: bold;
+        cursor: pointer;
+        z-index: 10;
+        text-shadow: 0 0 5px black;
+      }
+
+      .close-modal:hover {
+        color: var(--accent-color);
+      }
+
+      .modal-body {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .modal-img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+        background-color: #ddd;
+      }
+
+      .modal-text {
+        padding: 30px;
+        color: var(--text-primary);
+      }
+
+      .modal-title {
+        font-size: 2rem;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+      }
+
+      .ad-space {
+        margin-top: 30px;
+        padding: 20px;
+        background-color: var(--bg-body);
+        border: 1px dashed var(--border-color);
+        text-align: center;
+        color: var(--text-secondary);
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <!-- <i class="fas fa-plane-departure"></i> -->
+        <i>
+          <img src="images/home/logo.png" width="100px" alt="" />
+        </i>
+        <span>نادي الطيران</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="about.html">عن النادي</a></li>
+        <li><a href="news.html" class="active">الأخبار</a></li>
+        <li><a href="matches.html">المباريات</a></li>
+        <li><a href="team-sports.html">الألعاب الجماعية</a></li>
+        <li><a href="individual-sports.html">الألعاب الفردية</a></li>
+        <li><a href="cafeterias.html">الكافتريات</a></li>
+        <li><a href="surveys.html">الاستبيانات</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="menu-toggle" id="menu-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div class="container" style="padding-top: 40px; padding-bottom: 40px">
+      <h1
+        style="
+          border-right: 5px solid var(--secondary-color);
+          padding-right: 15px;
+        "
+      >
+        أخبار النادي
+      </h1>
+
+      <div class="news-grid">
+        <!-- News Item 1 -->
+        <div
+          class="news-card"
+          onclick="openModal('لقب الدوري', 'حقق فريق النادي لكرة القدم إنجازاً تاريخياً بالفوز بلقب الدوري العام لهذا الموسم بعد مباراة ماراثونية...', 'assets/images/news1.jpg')"
+        >
+          <div class="news-image">
+            <img
+              src="images/news/football/خبر قدم.jpeg"
+              alt="News Image"
+              onerror="this.src='https://placehold.co/600x400/0d47a1/ffffff?text=News+Image'"
+            />
+            <!-- Overlay text as per requirements -->
+            <div class="news-overlay-text">
+              <h3 class="news-overlay-title">فوز فريق كرة القدم بالدوري</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- News Item 2 -->
+        <div
+          class="news-card"
+          onclick="openModal('تجديد الكافيتريا', 'تم الانتهاء من أعمال التجديد في الكافيتريا الرئيسية بفرع المطار، وندعو الأعضاء الكرام لحضور حفل الافتتاح...', 'assets/images/news2.jpg')"
+        >
+          <div class="news-image">
+            <img
+              src="images/cafateries/مطعم.jpeg"
+              alt="News Image"
+              onerror="this.src='https://placehold.co/600x400/0d47a1/ffffff?text=News+Image'"
+            />
+            <div class="news-overlay-text">
+              <h3 class="news-overlay-title">افتتاح الكافيتريا الجديدة</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- News Item 3 -->
+        <div
+          class="news-card"
+          onclick="openModal('بطولة السباحة', 'حصد أبطال النادي في السباحة 15 ميدالية ذهبية في البطولة الوطنية، ليؤكدوا ريادتهم في هذه الرياضة...', 'assets/images/news3.jpg')"
+        >
+          <div class="news-image">
+            <img
+              src="images/news/volleyball/خبر طائرة.jpeg"
+              alt="News Image"
+              onerror="this.src='https://placehold.co/600x400/0d47a1/ffffff?text=News+Image'"
+            />
+            <div class="news-overlay-text">
+              <h3 class="news-overlay-title">فوز فريق الطائرة</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- News Item 4 -->
+        <div
+          class="news-card"
+          onclick="openModal('رحلة نيلية', 'تنظم اللجنة الاجتماعية رحلة نيلية للأعضاء يوم الجمعة القادم. سارع بالحجز فالأماكن محدودة...', 'assets/images/news4.jpg')"
+        >
+          <div class="news-image">
+            <img
+              src="assets/images/placeholder-trip.jpg"
+              alt="News Image"
+              onerror="this.src='https://placehold.co/600x400/0d47a1/ffffff?text=News+Image'"
+            />
+            <div class="news-overlay-text">
+              <h3 class="news-overlay-title">رحلة نيلية للأعضاء</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- News Item 5 -->
+        <div
+          class="news-card"
+          onclick="openModal('اختبارات الناشئين', 'تبدأ اختبارات قبول الناشئين لفريق كرة السلة مواليد 2012 الأسبوع القادم في ملاعب النادي...', 'assets/images/news5.jpg')"
+        >
+          <div class="news-image">
+            <img
+              src="assets/images/placeholder-basketball.jpg"
+              alt="News Image"
+              onerror="this.src='https://placehold.co/600x400/0d47a1/ffffff?text=News+Image'"
+            />
+            <div class="news-overlay-text">
+              <h3 class="news-overlay-title">اختبارات كرة السلة</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- News Item 6 -->
+        <div
+          class="news-card"
+          onclick="openModal('ندوة ثقافية', 'يستضيف الصالون الثقافي بالنادي الكاتب الكبير [اسم] لمناقشة روايته الجديدة...', 'assets/images/news6.jpg')"
+        >
+          <div class="news-image">
+            <img
+              src="assets/images/placeholder-book.jpg"
+              alt="News Image"
+              onerror="this.src='https://placehold.co/600x400/0d47a1/ffffff?text=News+Image'"
+            />
+            <div class="news-overlay-text">
+              <h3 class="news-overlay-title">ندوة ثقافية متميزة</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- News Modal -->
+    <div id="newsModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="modal-body">
+          <img id="modal-img" class="modal-img" src="" alt="News Detail" />
+          <div class="modal-text">
+            <h2 id="modal-title" class="modal-title"></h2>
+            <p id="modal-desc" style="line-height: 1.8; font-size: 1.1rem"></p>
+
+            <div class="ad-space">
+              <h4>مساحة إعلانية</h4>
+              <p>إعلانك هنا يراه آلاف الأعضاء</p>
+              <img
+                src="images/ads/اعلان مدرس .jpeg"
+                alt=""
+                style="display: inline-block; width: 50%"
+              />
+              <img
+                src="images/ads/اعلان شركه 3 .jpg"
+                alt=""
+                style="display: inline-block; width: 50%"
+              />
+              <img
+                src="images/ads/اعلان-شركة-تنظيف-منازل.jpg"
+                alt=""
+                style="display: inline-block; height: auto; width: 50%"
+              />
+              <img
+                src="images/ads/اعلان مدرس .jpeg"
+                alt=""
+                style="display: inline-block; height: auto; width: 50%"
+              />
+              <img
+                src="images/ads/اعلان شركه 3 .jpg"
+                alt=""
+                style="display: inline-block; height: auto; width: 50%"
+              />
+              <img
+                src="images/ads/اعلان-شركة-تنظيف-منازل.jpg"
+                alt=""
+                style="display: inline-block; height: auto; width: 50%"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const modal = document.getElementById("newsModal");
+      const span = document.getElementsByClassName("close-modal")[0];
+      const modalTitle = document.getElementById("modal-title");
+      const modalDesc = document.getElementById("modal-desc");
+      const modalImg = document.getElementById("modal-img");
+
+      function openModal(title, desc, imgSrc) {
+        modal.style.display = "block";
+        modalTitle.innerText = title;
+        modalDesc.innerText = desc + " " + desc + " " + desc; // Repeating for demo length
+        // Use placeholder if image fails
+        modalImg.src =
+          "https://placehold.co/900x400/0d47a1/ffffff?text=News+Detail+Image";
+        // Disable scroll on body
+        document.body.style.overflow = "hidden";
+      }
+
+      span.onclick = function () {
+        modal.style.display = "none";
+        document.body.style.overflow = "auto";
+      };
+
+      window.onclick = function (event) {
+        if (event.target == modal) {
+          modal.style.display = "none";
+          document.body.style.overflow = "auto";
+        }
+      };
+    </script>
+
+    <footer>
+      <div class="container footer-content">
+        <div class="footer-section">
+          <div class="logo" style="margin-bottom: 15px">
+            <i style="font-size: 2rem; color: var(--secondary-color)"></i>
+            <i>
+              <img
+                src="images/home/logo.png"
+                width="120px"
+                alt=""
+                style="
+                  margin: auto;
+                  background-color: blanchedalmond;
+                  border-radius: 4px;
+                "
+              />
+            </i>
+          </div>
+          <p style="color: var(--text-secondary)">
+            النادي الرياضي والاجتماعي الأول، نسعى دائماً لتقديم الأفضل لأعضائنا
+            الكرام من خلال تطوير مستمر لمنشآتنا وخدماتنا.
+          </p>
+        </div>
+        <div class="footer-section" style="text-align: center">
+          <h3>روابط سريعة</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">عن النادي</a></li>
+            <li><a href="news.html">أخبار النادي</a></li>
+            <li><a href="matches.html">جدول المباريات</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3 style="text-align: center">تواصل معنا</h3>
+          <div class="social-icons" style="font-size: 22px">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-telegram"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>جميع الحقوق محفوظة &copy; 2024 نادي الطيران</p>
+      </div>
+    </footer>
+    <div id="back-to-top" class="back-to-top">
+      <i class="fas fa-arrow-up"></i>
+    </div>
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>

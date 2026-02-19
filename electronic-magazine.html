@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>المجلة الإلكترونية - نادي الطيران</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <style>
+      /* Magazine page specific styles */
+      .page-header {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          var(--secondary-color) 100%
+        );
+        color: white;
+        padding: 80px 20px;
+        text-align: center;
+        margin-top: 0;
+      }
+
+      .page-header h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        color: white;
+      }
+
+      .page-header p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto;
+        opacity: 0.95;
+      }
+
+      .magazines-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .magazine-card {
+        background-color: var(--bg-card);
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .magazine-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .magazine-cover {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .magazine-card:hover .magazine-cover {
+        transform: scale(1.05);
+      }
+
+      .magazine-content {
+        padding: 25px;
+      }
+
+      .magazine-title {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      .magazine-actions {
+        display: flex;
+        gap: 10px;
+        flex-direction: column;
+      }
+
+      .btn-view {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          var(--secondary-color) 100%
+        );
+        color: white;
+      }
+
+      .btn-view:hover {
+        opacity: 0.9;
+        transform: translateY(-2px);
+      }
+
+      .btn-download {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+      }
+
+      .btn-download:hover {
+        opacity: 0.9;
+        transform: translateY(-2px);
+      }
+
+      @media (max-width: 768px) {
+        .page-header h1 {
+          font-size: 2rem;
+        }
+
+        .page-header p {
+          font-size: 1rem;
+        }
+
+        .magazines-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .magazine-cover {
+          height: 350px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- News Ticker -->
+    <div class="news-ticker">
+      <div class="ticker-title">آخـر الأخبـار</div>
+      <div class="ticker-content">
+        <span class="ticker-item"
+          >🏆 فوز فريق كرة القدم مواليد 2010 على النادي الأهلي 2-1</span
+        >
+        <span class="ticker-item"
+          >📢 فتح باب الاشتراك في الأكاديميات الصيفية للسباحة والكاراتيه</span
+        >
+        <span class="ticker-item"
+          >📅 موعد الجمعية العمومية العادية يوم الجمعة الموافق 15 نوفمبر</span
+        >
+        <span class="ticker-item"
+          >🎉 افتتاح الكافيتريا الجديدة "سكاي لاونج" بفرع المطار</span
+        >
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="logo">
+        <i>
+          <img src="images/home/logo.png" width="110px" alt="نادي الطيران" />
+        </i>
+        <span>نادي الطيران</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="about.html">عن النادي</a></li>
+        <li><a href="news.html">الأخبار</a></li>
+        <li><a href="matches.html">المباريات</a></li>
+        <li><a href="team-sports.html">الألعاب الجماعية</a></li>
+        <li><a href="individual-sports.html">الألعاب الفردية</a></li>
+        <li><a href="cafeterias.html">الكافتريات</a></li>
+        <li>
+          <a href="electronic-magazine.html" class="active"
+            >المجلة الإلكترونية</a
+          >
+        </li>
+        <li><a href="surveys.html">الاستبيانات</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="تبديل الوضع الليلي"
+        >
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="القائمة">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="container">
+        <h1>المجلة الإلكترونية</h1>
+        <p>
+          مرحباً بكم في قسم المجلة الإلكترونية لنادي الطيران، حيث نقدم لكم أحدث
+          الإصدارات الرسمية للمجلة الرقمية التي تحتوي على آخر الأخبار والفعاليات
+          والإنجازات الخاصة بالنادي
+        </p>
+      </div>
+    </header>
+
+    <!-- Magazines Section -->
+    <section class="container" style="padding: 60px 20px">
+      <div class="magazines-grid">
+        <!-- Magazine 1 -->
+        <article class="magazine-card">
+          <img
+            src="images/magazine/mgla1.PNG"
+            alt="غلاف المجلة - العدد الأول"
+            class="magazine-cover"
+          />
+          <div class="magazine-content">
+            <h3 class="magazine-title">مجلة نادي الطيران - العدد الأول</h3>
+            <div class="magazine-actions">
+              <a
+                href="files/magazine/mgla1.pdf"
+                target="_blank"
+                class="btn btn-view"
+                >عرض المجلة</a
+              >
+              <a
+                target="_blank"
+                href="https://www.dropbox.com/scl/fi/pxbgt2vimbg4am8rbxy9a/mgla1.pdf?rlkey=2bee7a42wuoabrty8ccx1ct27&st=paywufqm&dl=0"
+                download
+                class="btn btn-download"
+                >تحميل PDF</a
+              >
+            </div>
+          </div>
+        </article>
+
+        <!-- Magazine 2 -->
+        <article class="magazine-card">
+          <img
+            src="images/magazine/mgla2.PNG"
+            alt="غلاف المجلة - العدد الثاني"
+            class="magazine-cover"
+          />
+
+          <div class="magazine-content">
+            <h3 class="magazine-title">مجلة نادي الطيران - العدد الثاني</h3>
+            <div class="magazine-actions">
+              <a
+                href="files/magazine/magla tyran2.pdf"
+                target="_blank"
+                class="btn btn-view"
+                >عرض المجلة</a
+              >
+              <a
+                target="_blank"
+                href="https://www.dropbox.com/scl/fi/q2u0pzpvhzcbjp1tyrjmj/magla-tyran2.pdf?rlkey=za021ibzwtwwvlyign9kbb4z9&st=q2antpjr&dl=0"
+                download
+                class="btn btn-download"
+                >تحميل PDF</a
+              >
+            </div>
+          </div>
+        </article>
+
+        <!-- Magazine 3 -->
+        <article class="magazine-card">
+          <img
+            src="images/magazine/mag3.jpg"
+            alt="غلاف المجلة - العدد الثالث"
+            class="magazine-cover"
+          />
+          <div class="magazine-content">
+            <h3 class="magazine-title">مجلة نادي الطيران - العدد الثالث</h3>
+            <div class="magazine-actions">
+              <a href="files/magazine3.pdf" target="_blank" class="btn btn-view"
+                >عرض المجلة</a
+              >
+              <a href="files/magazine3.pdf" download class="btn btn-download"
+                >تحميل PDF</a
+              >
+            </div>
+          </div>
+        </article>
+
+        <!-- Magazine 4 -->
+        <article class="magazine-card">
+          <img
+            src="images/magazine/mag4.jpg"
+            alt="غلاف المجلة - العدد الرابع"
+            class="magazine-cover"
+          />
+          <div class="magazine-content">
+            <h3 class="magazine-title">مجلة نادي الطيران - العدد الرابع</h3>
+            <div class="magazine-actions">
+              <a href="files/magazine4.pdf" target="_blank" class="btn btn-view"
+                >عرض المجلة</a
+              >
+              <a href="files/magazine4.pdf" download class="btn btn-download"
+                >تحميل PDF</a
+              >
+            </div>
+          </div>
+        </article>
+
+        <!-- Magazine 5 -->
+        <article class="magazine-card">
+          <img
+            src="images/magazine/mag5.jpg"
+            alt="غلاف المجلة - العدد الخامس"
+            class="magazine-cover"
+          />
+          <div class="magazine-content">
+            <h3 class="magazine-title">مجلة نادي الطيران - العدد الخامس</h3>
+            <div class="magazine-actions">
+              <a href="files/magazine5.pdf" target="_blank" class="btn btn-view"
+                >عرض المجلة</a
+              >
+              <a href="files/magazine5.pdf" download class="btn btn-download"
+                >تحميل PDF</a
+              >
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container footer-content">
+        <div class="footer-section">
+          <div class="logo" style="margin-bottom: 15px">
+            <i style="font-size: 2rem; color: var(--secondary-color)"></i>
+            <i>
+              <img
+                src="images/home/logo.png"
+                width="120px"
+                alt=""
+                style="
+                  margin: auto;
+                  background-color: blanchedalmond;
+                  border-radius: 4px;
+                "
+              />
+            </i>
+          </div>
+          <p style="color: var(--text-secondary)">
+            النادي الرياضي والاجتماعي الأول، نسعى دائماً لتقديم الأفضل لأعضائنا
+            الكرام من خلال تطوير مستمر لمنشآتنا وخدماتنا.
+          </p>
+        </div>
+        <div class="footer-section" style="text-align: center">
+          <h3>روابط سريعة</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">عن النادي</a></li>
+            <li><a href="news.html">أخبار النادي</a></li>
+            <li><a href="matches.html">جدول المباريات</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3 style="text-align: center">تواصل معنا</h3>
+          <div class="social-icons" style="font-size: 22px">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-telegram"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>جميع الحقوق محفوظة &copy; 2024 نادي الطيران</p>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div id="back-to-top" class="back-to-top">
+      <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>

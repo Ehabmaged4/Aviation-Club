@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نادي الطيران - الاستبيانات</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <style>
+      .survey-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+      }
+
+      .survey-card {
+        background-color: var(--bg-card);
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        border-right: 5px solid var(--primary-color);
+        transition: transform 0.3s;
+      }
+
+      .survey-card:hover {
+        transform: translateX(-5px);
+        /* Move slightly left on hover for RTL feel */
+      }
+
+      .survey-title {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+        color: var(--text-primary);
+      }
+
+      .survey-desc {
+        color: var(--text-secondary);
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+      }
+
+      .survey-status {
+        display: inline-block;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: bold;
+      }
+
+      .status-active {
+        background-color: rgba(46, 125, 50, 0.1);
+        color: #2e7d32;
+      }
+
+      .status-closed {
+        background-color: rgba(198, 40, 40, 0.1);
+        color: #c62828;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <!-- <i class="fas fa-plane-departure"></i> -->
+        <i>
+          <img src="images/home/logo.png" width="100px" alt="" />
+        </i>
+        <span>نادي الطيران</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="about.html">عن النادي</a></li>
+        <li><a href="news.html">الأخبار</a></li>
+        <li><a href="matches.html">المباريات</a></li>
+        <li><a href="team-sports.html">الألعاب الجماعية</a></li>
+        <li><a href="individual-sports.html">الألعاب الفردية</a></li>
+        <li><a href="cafeterias.html">الكافتريات</a></li>
+        <li><a href="surveys.html" class="active">الاستبيانات</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="menu-toggle" id="menu-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div class="container" style="padding-top: 40px; min-height: 60vh">
+      <h1 style="text-align: center; margin-bottom: 40px">استطلاعات الرأي</h1>
+
+      <div class="survey-grid">
+        <div class="survey-card">
+          <span class="survey-status status-active">جاري الآن</span>
+          <h3 class="survey-title">رضاء الأعضاء عن الخدمات</h3>
+          <p class="survey-desc">
+            شاركنا برأيك في مستوى النظافة والأمن بالنادي خلال شهر أكتوبر.
+          </p>
+          <a
+            href="#"
+            class="btn btn-primary"
+            onclick="alert('سيبدأ الاستبيان قريباً')"
+            >ابدأ الاستبيان</a
+          >
+        </div>
+
+        <div class="survey-card">
+          <span class="survey-status status-active">جاري الآن</span>
+          <h3 class="survey-title">رحلة شرم الشيخ</h3>
+          <p class="survey-desc">
+            استبيان لتحديد الموعد المناسب لرحلة إجازة منتصف العام.
+          </p>
+          <a
+            href="#"
+            class="btn btn-primary"
+            onclick="alert('سيبدأ الاستبيان قريباً')"
+            >ابدأ الاستبيان</a
+          >
+        </div>
+
+        <div class="survey-card">
+          <span class="survey-status status-closed">منتهي</span>
+          <h3 class="survey-title">تقييم الكافيتريا الجديدة</h3>
+          <p class="survey-desc">شكراً لمشاركتكم، تم إغلاق التصويت.</p>
+          <a
+            href="#"
+            class="btn btn-outline"
+            style="opacity: 0.5; cursor: default"
+            >النتائج</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container footer-content">
+        <div class="footer-section">
+          <div class="logo" style="margin-bottom: 15px">
+            <i
+              class="fas fa-plane-departure"
+              style="font-size: 2rem; color: var(--secondary-color)"
+            ></i>
+            <span style="font-size: 1.5rem; font-weight: bold"
+              >نادي الطيران</span
+            >
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>جميع الحقوق محفوظة &copy; 2024 نادي الطيران</p>
+      </div>
+    </footer>
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>
